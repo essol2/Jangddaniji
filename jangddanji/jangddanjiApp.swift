@@ -1,19 +1,17 @@
 import SwiftUI
 import SwiftData
-// [AD-DISABLED] import GoogleMobileAds
-// [AD-DISABLED] import AppTrackingTransparency
+import GoogleMobileAds
+import AppTrackingTransparency
 
 @main
 struct jangddanjiApp: App {
-//    [AD-DISABLED] init() {
-//        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = ["829618ddb23b6e54fc796f1fba9b701f"]
-//    }
-
     private let sharedModelContainer: ModelContainer?
     @State private var databaseError: String?
     @State private var router = AppRouter()
 
     init() {
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = ["829618ddb23b6e54fc796f1fba9b701f"]
+
         let schema = Schema([
             Journey.self,
             DayRoute.self,
@@ -44,22 +42,21 @@ struct jangddanjiApp: App {
                 .task {
                     migratePhotoDataIfNeeded()
                 }
-                // [AD-DISABLED] .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-                //     requestTrackingPermission()
-                // }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                    requestTrackingPermission()
+                }
             } else {
                 DatabaseErrorView(errorMessage: databaseError ?? "알 수 없는 오류")
             }
         }
     }
 
-    // [AD-DISABLED] private func requestTrackingPermission() {
-    //     ATTrackingManager.requestTrackingAuthorization { status in
-    //         // ATT 응답 후 AdMob 초기화 (허용/거부 상관없이)
-    //         GADMobileAds.sharedInstance().start(completionHandler: nil)
-    //         InterstitialAdManager.shared.loadAd()
-    //     }
-    // }
+    private func requestTrackingPermission() {
+        ATTrackingManager.requestTrackingAuthorization { status in
+            GADMobileAds.sharedInstance().start(completionHandler: nil)
+            InterstitialAdManager.shared.loadAd()
+        }
+    }
 
     private func migratePhotoDataIfNeeded() {
         guard let container = sharedModelContainer else { return }

@@ -9,7 +9,7 @@ struct JourneyArchiveListView: View {
     )
     private var completedJourneys: [Journey]
 
-    // [AD-DISABLED] @StateObject private var adManager = NativeAdManager()
+    @StateObject private var adManager = NativeAdManager()
     @Environment(AppRouter.self) private var router
 
     var body: some View {
@@ -28,10 +28,10 @@ struct JourneyArchiveListView: View {
                                 }
                         }
 
-                        // [AD-DISABLED] Native Ad
-                        // if let nativeAd = adManager.nativeAd {
-                        //     NativeAdCardView(nativeAd: nativeAd)
-                        // }
+                        // Native Ad
+                        if let nativeAd = adManager.nativeAd {
+                            NativeAdCardView(nativeAd: nativeAd)
+                        }
                     }
                     .padding(16)
                 }
@@ -39,9 +39,9 @@ struct JourneyArchiveListView: View {
         }
         .background(AppColors.background)
         .navigationBarHidden(true)
-        // [AD-DISABLED] .onAppear {
-        //     adManager.loadAd()
-        // }
+        .onAppear {
+            adManager.loadAd()
+        }
     }
 
     private var headerSection: some View {
