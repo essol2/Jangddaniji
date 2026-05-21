@@ -59,13 +59,7 @@ struct EntryView: View {
                 VStack(spacing: 12) {
                     if !activeJourneys.isEmpty {
                         Button {
-                            if Double.random(in: 0..<1) < 0.2 {
-                                interstitialAd.tryShowAd {
-                                    router.navigateTo(.dashboard)
-                                }
-                            } else {
-                                router.navigateTo(.dashboard)
-                            }
+                            router.navigateTo(.dashboard)
                         } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "figure.walk.circle.fill")
@@ -81,7 +75,11 @@ struct EntryView: View {
                         }
                     } else {
                         Button {
-                            interstitialAd.tryShowAd {
+                            if Double.random(in: 0..<1) < 0.2 {
+                                interstitialAd.tryShowAd {
+                                    router.navigateTo(.planning)
+                                }
+                            } else {
                                 router.navigateTo(.planning)
                             }
                         } label: {
